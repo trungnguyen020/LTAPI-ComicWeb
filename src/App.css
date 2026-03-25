@@ -36,3 +36,21 @@
     transform: rotate(360deg);
   }
 }
+
+/* Fix dropdown toggle arrow thẳng hàng */
+#user-dropdown.dropdown-toggle::after {
+  vertical-align: middle !important;
+  margin-left: 4px;
+}
+
+#user-dropdown.nav-link {
+  display: flex !important;
+  align-items: center !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.navbar-nav .dropdown-toggle {
+  display: flex !important;
+  align-items: center !important;
+}

@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ── Banner ── */
+.profile-banner {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #1a1a2e 100%);
+  position: relative;
+  overflow: hidden;
+}
+.profile-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(124,58,237,.35) 0%, transparent 55%),
+    radial-gradient(circle at 80% 30%, rgba(56,189,248,.25) 0%, transparent 55%),
+    radial-gradient(circle at 55% 80%, rgba(236,72,153,.15) 0%, transparent 45%);
+}
+.profile-banner-label {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-size: 11px;
+  color: rgba(255,255,255,.35);
+  font-weight: 600;
+  letter-spacing: .08em;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Avatar section ── */
+.profile-av-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -48px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Wrap = ring + overlay camera */
+.profile-av-wrap {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+.profile-av-wrap:hover .profile-av-overlay {
+  opacity: 1;
+}
+
+.profile-av-ring {
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #38bdf8, #ec4899);
+  display: block;
+  box-shadow: 0 6px 24px rgba(0,0,0,.2);
+}
+.profile-av-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  object-fit: cover;
+  display: block;
+}
+.profile-av-initial {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a1a2e, #2d1b69);
+  border: 3px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Camera overlay khi hover */
+.profile-av-overlay {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: rgba(0,0,0,.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+/* Nút xác nhận / huỷ ảnh */
+.profile-av-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.profile-av-btn-confirm {
+  padding: 6px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #7c3aed;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity .2s;
+}
+.profile-av-btn-confirm:disabled { opacity: .5; cursor: not-allowed; }
+.profile-av-btn-cancel {
+  padding: 6px 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Spinner nhỏ cho avatar upload */
+.profile-mini-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: profileSpin .7s linear infinite;
+  display: inline-block;
+}
+@keyframes profileSpin { to { transform: rotate(360deg); } }
+
+.profile-av-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e1b2e;
+  margin-top: 12px;
+  font-family: 'DM Sans', sans-serif;
+}
+.profile-av-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f3f0ff;
+  border: 1px solid #ddd6fe;
+  color: #7c3aed;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-top: 6px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Form card ── */
+.profile-form-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #ebebeb;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+  padding: 24px;
+  margin-bottom: 40px;
+  font-family: 'DM Sans', sans-serif;
+}
+.profile-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.profile-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #f0f0f0;
+}
+
+/* Input */
+.profile-field-label {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #94a3b8 !important;
+  margin-bottom: 6px !important;
+}
+.profile-input {
+  border-radius: 10px !important;
+  border: 1px solid #e8e8e8 !important;
+  background: #fafafa !important;
+  padding: 11px 14px !important;
+  font-size: 14px !important;
+  color: #1e1b2e !important;
+  font-family: 'DM Sans', sans-serif !important;
+}
+.profile-input:focus {
+  border-color: #a78bfa !important;
+  box-shadow: 0 0 0 3px rgba(167,139,250,.15) !important;
+  background: #fff !important;
+}
+.profile-hint {
+  font-size: 11px !important;
+  color: #b0bec5 !important;
+  margin-top: 4px;
+}
+
+/* Save button */
+.profile-btn-save {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  font-family: 'DM Sans', sans-serif !important;
+  transition: opacity .2s, transform .15s !important;
+  box-shadow: 0 4px 16px rgba(124,58,237,.25) !important;
+}
+.profile-btn-save:hover:not(:disabled) {
+  opacity: .9 !important;
+  transform: translateY(-1px) !important;
+}
+.profile-btn-save:disabled {
+  opacity: .45 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
