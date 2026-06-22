@@ -1,0 +1,26 @@
+{
+  "collections": {
+    "users": {
+      "description": "User profile data and settings.",
+      "rules": "allow read, write: if request.auth != null && request.auth.uid == document_id;",
+      "subcollections": {
+        "bookmarks": {
+          "description": "User's bookmarked mangas.",
+          "rules": "allow read, write: if request.auth != null && request.auth.uid == parent_id;"
+        },
+        "history": {
+          "description": "User's reading history.",
+          "rules": "allow read, write: if request.auth != null && request.auth.uid == parent_id;"
+        }
+      }
+    },
+    "comments": {
+      "description": "Comments left on chapters by users.",
+      "rules": "allow read: if true; allow create: if request.auth != null; allow update, delete: if request.auth != null && (request.auth.uid == resource.data.userId || isAdmin())"
+    },
+    "reports": {
+      "description": "Reports indicating abuse, broken images, etc.",
+      "rules": "allow read: if isAdmin(); allow create: if request.auth != null; allow update, delete: if isAdmin()"
+    }
+  }
+}
