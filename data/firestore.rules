@@ -1,0 +1,76 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Auth Helper
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Note: To implement isAdmin() accurately, we should check an admin doc or assume for now based on app logic, but the prompt says to not rely entirely on the client.
+    // However, given the fast iteration, let's allow all auth users to post, but only reading reports is allowed via Firebase? Actually, the project has server-side admin APIs (`/api/admin/*`).
+    // If Admin page accesses Firebase directly to read reports, it needs to bypass rules, but `admin` in `role` is in the database?
+    // Wait, let me check how roles are accessed. `AdminLayout.tsx` fetches role from `/api/users/UID/role`. It doesn't seem to have a global admins table in Firestore or maybe it's using Cloud SQL or SQLite.
+    // The blueprint had no admins table. Let's look at `.env` or `server.ts` to see what is doing `/api/users/role`.
+
+    // 3. Validation Helpers
+    function isValidBookmark(data) {
+      return data.keys().hasAll(['savedAt']) 
+        && data.keys().size() == 1
+        && data.savedAt is string
+        && data.savedAt.size() <= 100;
+    }
+
+    function isValidHistory(data) {
+      return data.keys().hasAll(['chapterId', 'readAt']) 
+        && data.keys().size() == 2
+        && data.chapterId is string
+        && data.chapterId.size() <= 200
+        && data.readAt is string
+        && data.readAt.size() <= 100;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 4. Users Data (Bookmarks & History)
+    match /users/{userId} {
+      // Base user profile is not actively created here, but we must protect paths.
+      // We only allow authenticated users to read/write under their own ID.
+      
+      match /bookmarks/{mangaId} {
+        // Only the owner can read
+        allow read: if isSignedIn() && request.auth.uid == userId;
+        
+        // Owner can write. Validating shape and ID
+        allow create: if isSignedIn() && request.auth.uid == userId 
+          && isValidId(mangaId) 
+          && isValidBookmark(request.resource.data);
+          
+        allow update: if isSignedIn() && request.auth.uid == userId
+          && isValidBookmark(request.resource.data);
+          
+        allow delete: if isSignedIn() && request.auth.uid == userId;
+      }
+
+      match /history/{mangaId} {
+        allow read: if isSignedIn() && request.auth.uid == userId;
+        
+        allow create: if isSignedIn() && request.auth.uid == userId
+          && isValidId(mangaId)
+          && isValidHistory(request.resource.data);
+          
+        allow update: if isSignedIn() && request.auth.uid == userId
+          && isValidHistory(request.resource.data);
+          
+        allow delete: if isSignedIn() && request.auth.uid == userId;
+      }
+    }
+  }
+}

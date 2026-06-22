@@ -1,0 +1,8 @@
+{
+  "name": "Manga Elite AI Platform",
+  "description": "A manga reading platform built with React, SQLite, Firebase, and Gemini AI. Includes intelligent summaries and contextual recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
